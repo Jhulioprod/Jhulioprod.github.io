@@ -802,3 +802,159 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .slide-foto { transition: none; transform: none; }
 }
+
+
+/* ===== V5: REDES SOCIAIS, ANIMAÇÕES E TELEMÓVEL ===== */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+.hero { position: relative; isolation: isolate; }
+.hero::before {
+    content: ""; position: absolute; width: 520px; height: 520px; right: -140px; top: -160px;
+    border-radius: 50%; z-index: -1; filter: blur(18px); opacity: .5;
+    background: radial-gradient(circle, rgba(212,175,55,.5), rgba(37,99,235,.28) 48%, transparent 72%);
+    animation: brilhoHero 7s ease-in-out infinite alternate;
+}
+@keyframes brilhoHero { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-45px,45px,0) scale(1.14); } }
+.hero h1 {
+    background: linear-gradient(100deg,#fff 15%,var(--dourado-claro) 38%,#fff 55%,var(--dourado) 78%);
+    background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: brilhoTitulo 5s linear infinite;
+}
+@keyframes brilhoTitulo { to { background-position: 220% center; } }
+.hero-foto { animation: flutuarFoto 6s ease-in-out infinite; }
+@keyframes flutuarFoto { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.botao { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.botao:hover { transform: translateY(-3px); box-shadow: 0 14px 34px rgba(212,175,55,.28); }
+.botao::after { content:""; position:absolute; top:0; left:-80%; width:45%; height:100%; transform:skewX(-22deg); background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent); transition:left .55s ease; }
+.botao:hover::after { left:130%; }
+.sobre-cartoes article,.servico,.musica,.album,.estilo { transition: transform .3s ease,border-color .3s ease,box-shadow .3s ease; }
+.sobre-cartoes article:hover,.servico:hover,.musica:hover,.album:hover,.estilo:hover { transform:translateY(-7px); border-color:rgba(212,175,55,.75); box-shadow:0 20px 45px rgba(0,0,0,.38); }
+.album { overflow:hidden; }
+.album img { transition:transform .55s ease; }
+.album:hover img { transform:scale(1.06) rotate(.5deg); }
+.redes-titulo { margin-top:54px; }
+.redes { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; max-width:980px; margin:0 auto; text-align:left; }
+.rede { display:flex; flex-direction:column; gap:5px; padding:22px; border-radius:20px; color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,.16); transition:transform .28s ease,box-shadow .28s ease,filter .28s ease; }
+.rede:hover { transform:translateY(-7px) scale(1.02); filter:brightness(1.1); box-shadow:0 20px 42px rgba(0,0,0,.4); }
+.rede-icone { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; background:rgba(255,255,255,.2); font-size:27px; font-weight:900; }
+.rede strong { font-size:20px; } .rede small { opacity:.88; }
+.rede-instagram { background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045); }
+.rede-spotify { background:linear-gradient(135deg,#117a37,#1db954); }
+.rede-tiktok { background:linear-gradient(135deg,#111,#263238 55%,#00a8b5); }
+.rede-facebook { background:linear-gradient(135deg,#145dbf,#1877f2); }
+.rede-sem-link { opacity:.72; }
+.barra-movel { display:none; }
+@media (max-width:820px) {
+    body { padding-bottom:72px; }
+    .cabecalho { gap:12px; padding-inline:16px; }
+    .menu { display:flex; overflow-x:auto; scrollbar-width:none; max-width:58vw; }
+    .menu::-webkit-scrollbar { display:none; }
+    .menu a { white-space:nowrap; }
+    .hero { text-align:center; padding-top:44px; }
+    .hero-botoes,.hero-estilos,.hero-numeros { justify-content:center; }
+    .hero-botoes .botao { flex:1 1 150px; text-align:center; }
+    .hero-foto { max-width:520px; margin-inline:auto; }
+    .redes { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .rede { padding:18px 15px; border-radius:18px; }
+    .rede strong { font-size:18px; }
+    .contacto-botoes .botao { width:100%; text-align:center; }
+    .barra-movel { position:fixed; left:12px; right:12px; bottom:12px; z-index:60; display:grid; grid-template-columns:repeat(3,1fr); gap:6px; padding:7px; border-radius:20px; background:rgba(7,9,13,.9); border:1px solid rgba(212,175,55,.45); backdrop-filter:blur(14px); box-shadow:0 18px 45px rgba(0,0,0,.5); }
+    .barra-movel a { padding:12px 6px; border-radius:14px; color:#fff; text-align:center; text-decoration:none; font-weight:800; font-size:14px; }
+    .barra-movel a:first-child { background:var(--dourado); color:#111; }
+    .voltar-topo { bottom:92px; }
+}
+@media (max-width:430px) {
+    .redes { grid-template-columns:1fr 1fr; }
+    .rede small { display:none; }
+    .slides-palco { height:310px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+
+
+/* ===== V6: BOTÕES SÓ COM LOGOTIPOS ===== */
+.redes { display:flex; justify-content:center; align-items:center; gap:18px; max-width:none; }
+.rede { width:72px; height:72px; padding:0; border-radius:50%; display:grid; place-items:center; }
+.rede svg { width:38px; height:38px; display:block; }
+.rede:hover { transform:translateY(-6px) scale(1.08) rotate(-2deg); }
+.rodape-links { align-items:center; }
+.rede-mini { width:42px; height:42px; border-radius:50%; display:inline-grid; place-items:center; color:#fff !important; border:1px solid rgba(255,255,255,.18); transition:transform .25s ease,filter .25s ease; }
+.rede-mini svg { width:23px; height:23px; display:block; }
+.rede-mini:hover { transform:translateY(-4px) scale(1.08); filter:brightness(1.12); }
+@media (max-width:820px) {
+    .redes { gap:14px; }
+    .rede { width:64px; height:64px; }
+    .rede svg { width:34px; height:34px; }
+}
+@media (max-width:430px) {
+    .redes { display:flex; }
+    .rede { width:58px; height:58px; }
+    .rede svg { width:31px; height:31px; }
+}
+
+
+/* ===== V7: LOGOTIPO JP, MENU LUMINOSO, WHATSAPP E YOUTUBE ===== */
+.cabecalho {
+    background:linear-gradient(90deg,rgba(7,9,13,.96),rgba(20,24,38,.92),rgba(7,9,13,.96));
+    border-bottom:1px solid rgba(245,213,118,.65);
+    box-shadow:0 0 24px rgba(212,175,55,.28),0 10px 35px rgba(0,0,0,.45);
+    backdrop-filter:blur(16px);
+}
+.logo-cabecalho { display:flex; align-items:center; flex:0 0 auto; filter:drop-shadow(0 0 9px rgba(245,213,118,.55)); transition:transform .25s ease,filter .25s ease; }
+.logo-cabecalho:hover { transform:scale(1.035); filter:drop-shadow(0 0 16px rgba(245,213,118,.95)); }
+.logo-cabecalho img { width:235px; max-width:28vw; height:auto; display:block; }
+.menu { gap:7px; }
+.menu a {
+    position:relative; padding:10px 14px; border-radius:999px; color:#fff;
+    border:1px solid rgba(245,213,118,.22);
+    text-shadow:0 0 7px rgba(255,255,255,.75),0 0 16px rgba(212,175,55,.9),0 0 28px rgba(37,99,235,.55);
+    transition:transform .25s ease,background .25s ease,box-shadow .25s ease,color .25s ease,border-color .25s ease;
+}
+.menu a::after { content:""; position:absolute; left:18%; right:18%; bottom:5px; height:2px; border-radius:99px; background:linear-gradient(90deg,transparent,#ffe89a,#d4af37,transparent); box-shadow:0 0 12px #f5d576; opacity:.55; transform:scaleX(.45); transition:opacity .25s ease,transform .25s ease; }
+.menu a:hover,.menu a.ativo {
+    color:#111; background:linear-gradient(135deg,#fff3bd,#f5d576 45%,#d4af37);
+    border-color:#ffe89a; transform:translateY(-2px);
+    box-shadow:0 0 18px rgba(245,213,118,.95),0 0 38px rgba(212,175,55,.55),0 0 58px rgba(37,99,235,.28);
+    text-shadow:none;
+}
+.menu a:hover::after,.menu a.ativo::after { opacity:1; transform:scaleX(1); background:#111; box-shadow:none; }
+.rede-whatsapp { background:linear-gradient(135deg,#128c4a,#25d366); }
+.rede-youtube { background:linear-gradient(135deg,#b80000,#ff0033); }
+.redes { flex-wrap:wrap; }
+@media (max-width:820px) {
+    .logo-cabecalho img { width:158px; max-width:38vw; }
+    .menu { max-width:48vw; gap:5px; }
+    .menu a { padding:8px 11px; font-size:14px; }
+    .cabecalho .botao-pequeno { display:none; }
+}
+@media (max-width:430px) {
+    .logo-cabecalho img { width:132px; max-width:42vw; }
+    .menu { max-width:50vw; }
+    .redes { gap:10px; }
+    .rede { width:54px; height:54px; }
+    .rede svg { width:29px; height:29px; }
+}
+
+
+/* ===== V9: LOGOTIPO DOURADO LUMINOSO, MESMO DESENHO E LETRA ===== */
+.logo-cabecalho { background:transparent; padding:0; filter:drop-shadow(0 0 6px rgba(255,232,154,.95)) drop-shadow(0 0 18px rgba(212,175,55,.8)) drop-shadow(0 0 34px rgba(212,175,55,.45)); }
+.logo-cabecalho:hover { filter:drop-shadow(0 0 9px rgba(255,243,189,1)) drop-shadow(0 0 26px rgba(245,213,118,.95)) drop-shadow(0 0 48px rgba(212,175,55,.65)); }
+
+
+/* ===== V12: TODOS OS LOGOTIPOS COM A MESMA ALTURA ===== */
+:root { --altura-logos:64px; }
+.logo-cabecalho img { height:var(--altura-logos); width:auto; max-width:none; }
+.rede { width:var(--altura-logos); height:var(--altura-logos); }
+.rede svg { width:34px; height:34px; }
+@media (max-width:820px) {
+    :root { --altura-logos:54px; }
+    .logo-cabecalho img { width:auto; max-width:none; }
+    .rede svg { width:29px; height:29px; }
+}
+@media (max-width:430px) {
+    :root { --altura-logos:48px; }
+    .logo-cabecalho img { width:auto; max-width:none; }
+    .rede { width:var(--altura-logos); height:var(--altura-logos); }
+    .rede svg { width:26px; height:26px; }
+}
